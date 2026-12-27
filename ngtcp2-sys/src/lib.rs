@@ -4,7 +4,7 @@
 //!
 //! ngtcp2 のソースコードは `build.rs` が `Cargo.toml` の
 //! `[package.metadata.external-dependencies.ngtcp2]` が指すコミット
-//! (`reliable-stream-reset` 分岐の 1.26.90) を取得して CMake でビルドする。
+//! (`reliable-stream-reset` 分岐の 1.27.90) を取得して CMake でビルドする。
 //! `bindings.rs` は同じコミットから生成したものを同梱している。
 
 // bindgen が生成したコードは Rust の命名規則に従わないため、該当する lint を抑制する。

@@ -5,8 +5,8 @@ pub use libc::{in6_addr, in_addr, in_addr_t, in_port_t, sa_family_t, sockaddr, s
 // NGTCP2_AF_INET6 は <sys/socket.h> の AF_INET6 を指す
 pub const NGTCP2_AF_INET6: u32 = libc::AF_INET6 as u32;
 
-pub const NGTCP2_VERSION: &[u8; 8] = b"1.26.90\0";
-pub const NGTCP2_VERSION_NUM: u32 = 72282;
+pub const NGTCP2_VERSION: &[u8; 8] = b"1.27.90\0";
+pub const NGTCP2_VERSION_NUM: u32 = 72538;
 pub const NGTCP2_RESERVED_VERSION_MASK: u32 = 168430090;
 pub const NGTCP2_MAX_UDP_PAYLOAD_SIZE: u32 = 1200;
 pub const NGTCP2_MAX_TX_UDP_PAYLOAD_SIZE: u32 = 65527;
@@ -73,6 +73,7 @@ pub const NGTCP2_ERR_IDLE_CLOSE: i32 = -238;
 pub const NGTCP2_ERR_FATAL: i32 = -500;
 pub const NGTCP2_ERR_NOMEM: i32 = -501;
 pub const NGTCP2_ERR_CALLBACK_FAILURE: i32 = -502;
+pub const NGTCP2_ERR_EXCESSIVE_LOAD: i32 = -503;
 pub const NGTCP2_PKT_FLAG_NONE: u32 = 0;
 pub const NGTCP2_PKT_FLAG_LONG_FORM: u32 = 1;
 pub const NGTCP2_PKT_FLAG_FIXED_BIT_CLEAR: u32 = 2;
@@ -141,6 +142,7 @@ pub const NGTCP2_WRITE_STREAM_FLAG_NONE: u32 = 0;
 pub const NGTCP2_WRITE_STREAM_FLAG_MORE: u32 = 1;
 pub const NGTCP2_WRITE_STREAM_FLAG_FIN: u32 = 2;
 pub const NGTCP2_WRITE_STREAM_FLAG_PADDING: u32 = 4;
+pub const NGTCP2_WRITE_STREAM_FLAG_ALLOW_TAIL_SPLIT_MERGE: u32 = 8;
 pub const NGTCP2_WRITE_DATAGRAM_FLAG_NONE: u32 = 0;
 pub const NGTCP2_WRITE_DATAGRAM_FLAG_MORE: u32 = 1;
 pub const NGTCP2_WRITE_DATAGRAM_FLAG_PADDING: u32 = 2;
@@ -2357,13 +2359,13 @@ const _: () = {
         [::std::mem::offset_of!(ngtcp2_cid_token, token_present) - 152usize];
 };
 unsafe extern "C" {
-    #[doc = " @function\n\n .. warning::\n\n   .. version-deprecated:: 1.22.0\n     Use `ngtcp2_conn_get_active_dcid3` instead.\n\n `ngtcp2_conn_get_active_dcid` writes all active Destination\n Connection IDs and their tokens to |dest|.  Before handshake\n completes, this function returns 0.  If |dest| is NULL, this\n function does not write anything, and returns the number of\n Destination Connection IDs that would otherwise be written to the\n provided buffer.  The buffer pointed by |dest| must have\n sizeof(:type:`ngtcp2_cid_token`) * n bytes available, where n is\n the return value of `ngtcp2_conn_get_active_dcid` with |dest| ==\n NULL."]
+    #[doc = " @function\n\n .. warning::\n\n   .. version-deprecated:: 1.22.0\n     Use `ngtcp2_conn_get_active_dcid4` instead.\n\n `ngtcp2_conn_get_active_dcid` writes all active Destination\n Connection IDs and their tokens to |dest|.  Before handshake\n completes, this function returns 0.  If |dest| is NULL, this\n function does not write anything, and returns the number of\n Destination Connection IDs that would otherwise be written to the\n provided buffer.  The buffer pointed by |dest| must have\n sizeof(:type:`ngtcp2_cid_token`) * n bytes available, where n is\n the return value of `ngtcp2_conn_get_active_dcid` with |dest| ==\n NULL."]
     pub fn ngtcp2_conn_get_active_dcid(
         conn: *mut ngtcp2_conn,
         dest: *mut ngtcp2_cid_token,
     ) -> usize;
 }
-#[doc = " @struct\n\n :type:`ngtcp2_cid_token2` is the convenient struct to store\n Connection ID, its associated path, and stateless reset token.\n\n .. version-added:: 1.22.0"]
+#[doc = " @struct\n\n .. warning::\n\n   .. version-deprecated:: 1.27.0\n     Use `ngtcp2_conn_get_active_dcid4` and\n     :type:`ngtcp2_cid_token3` instead.\n\n :type:`ngtcp2_cid_token2` is the convenient struct to store\n Connection ID, its associated path, and stateless reset token.\n\n .. version-added:: 1.22.0"]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct ngtcp2_cid_token2 {
@@ -2394,17 +2396,50 @@ const _: () = {
         [::std::mem::offset_of!(ngtcp2_cid_token2, token_present) - 152usize];
 };
 unsafe extern "C" {
-    #[doc = " @function\n\n .. warning::\n\n   .. version-deprecated:: 1.23.0\n     Use `ngtcp2_conn_get_active_dcid3` instead.\n\n `ngtcp2_conn_get_active_dcid2` writes all active Destination\n Connection IDs and their tokens to |dest|.  Before handshake\n completes, this function returns 0.  If |dest| is NULL, this\n function does not write anything, and returns the number of\n Destination Connection IDs that would otherwise be written to the\n provided buffer.  The buffer pointed by |dest| must have\n sizeof(:type:`ngtcp2_cid_token2`) * n bytes available, where n is\n the return value of `ngtcp2_conn_get_active_dcid2` with |dest| ==\n NULL.\n\n .. version-added:: 1.22.0"]
+    #[doc = " @function\n\n .. warning::\n\n   .. version-deprecated:: 1.23.0\n     Use `ngtcp2_conn_get_active_dcid4` instead.\n\n `ngtcp2_conn_get_active_dcid2` writes all active Destination\n Connection IDs and their tokens to |dest|.  Before handshake\n completes, this function returns 0.  If |dest| is NULL, this\n function does not write anything, and returns the number of\n Destination Connection IDs that would otherwise be written to the\n provided buffer.  The buffer pointed by |dest| must have\n sizeof(:type:`ngtcp2_cid_token2`) * n bytes available, where n is\n the return value of `ngtcp2_conn_get_active_dcid2` with |dest| ==\n NULL.\n\n .. version-added:: 1.22.0"]
     pub fn ngtcp2_conn_get_active_dcid2(
         conn: *mut ngtcp2_conn,
         dest: *mut ngtcp2_cid_token2,
     ) -> usize;
 }
 unsafe extern "C" {
-    #[doc = " @function\n\n `ngtcp2_conn_get_active_dcid3` writes all active Destination\n Connection IDs and their tokens to |dest|.  Before handshake\n completes, this function returns 0.  If |dest| is NULL, this\n function does not write anything, and returns the number of\n Destination Connection IDs that would otherwise be written to the\n provided buffer.  The buffer pointed by |dest| must have\n sizeof(:type:`ngtcp2_cid_token2`) * n bytes available, where n is\n the return value of `ngtcp2_conn_get_active_dcid3` with |dest| ==\n NULL.\n\n .. version-added:: 1.23.0"]
+    #[doc = " @function\n\n .. warning::\n\n   .. version-deprecated:: 1.27.0\n     Use `ngtcp2_conn_get_active_dcid4` instead.  This function\n     might miss the some elements in some error situations.\n\n `ngtcp2_conn_get_active_dcid3` writes all active Destination\n Connection IDs and their tokens to |dest|.  Before handshake\n completes, this function returns 0.  If |dest| is NULL, this\n function does not write anything, and returns the number of\n Destination Connection IDs that would otherwise be written to the\n provided buffer.  The buffer pointed by |dest| must have\n sizeof(:type:`ngtcp2_cid_token2`) * n bytes available, where n is\n the return value of `ngtcp2_conn_get_active_dcid3` with |dest| ==\n NULL.\n\n .. version-added:: 1.23.0"]
     pub fn ngtcp2_conn_get_active_dcid3(
         conn: *const ngtcp2_conn,
         dest: *mut ngtcp2_cid_token2,
+    ) -> usize;
+}
+#[doc = " @struct\n\n :type:`ngtcp2_cid_token3` is the convenient struct to store\n Connection ID and stateless reset token.\n\n .. version-added:: 1.27.0"]
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct ngtcp2_cid_token3 {
+    #[doc = " :member:`seq` is the sequence number of this Connection ID."]
+    pub seq: u64,
+    #[doc = " :member:`cid` is Connection ID."]
+    pub cid: ngtcp2_cid,
+    #[doc = " :member:`token` is the stateless reset token for this Connection\n ID."]
+    pub token: ngtcp2_stateless_reset_token,
+    #[doc = " :member:`token_present` is nonzero if token contains stateless\n reset token."]
+    pub token_present: u8,
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of ngtcp2_cid_token3"][::std::mem::size_of::<ngtcp2_cid_token3>() - 64usize];
+    ["Alignment of ngtcp2_cid_token3"][::std::mem::align_of::<ngtcp2_cid_token3>() - 8usize];
+    ["Offset of field: ngtcp2_cid_token3::seq"]
+        [::std::mem::offset_of!(ngtcp2_cid_token3, seq) - 0usize];
+    ["Offset of field: ngtcp2_cid_token3::cid"]
+        [::std::mem::offset_of!(ngtcp2_cid_token3, cid) - 8usize];
+    ["Offset of field: ngtcp2_cid_token3::token"]
+        [::std::mem::offset_of!(ngtcp2_cid_token3, token) - 40usize];
+    ["Offset of field: ngtcp2_cid_token3::token_present"]
+        [::std::mem::offset_of!(ngtcp2_cid_token3, token_present) - 56usize];
+};
+unsafe extern "C" {
+    #[doc = " @function\n\n `ngtcp2_conn_get_active_dcid4` writes all active Destination\n Connection IDs and their tokens to |dest|.  Before handshake\n completes, this function returns 0.  If |dest| is NULL, this\n function does not write anything, and returns the number of\n Destination Connection IDs that would otherwise be written to the\n provided buffer.  The buffer pointed by |dest| must have\n sizeof(:type:`ngtcp2_cid_token3`) * n bytes available, where n is\n the return value of `ngtcp2_conn_get_active_dcid4` with |dest| ==\n NULL.\n\n .. version-added:: 1.27.0"]
+    pub fn ngtcp2_conn_get_active_dcid4(
+        conn: *const ngtcp2_conn,
+        dest: *mut ngtcp2_cid_token3,
     ) -> usize;
 }
 unsafe extern "C" {

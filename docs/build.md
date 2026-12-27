@@ -43,7 +43,7 @@ shiguredo_ngtcp2_tokio = { version = "2026.1", features = ["source-build"] }
 - Go
   - aws-lc のビルドに必要です
 
-ngtcp2 のソースは `ngtcp2-sys/build.rs` がビルド時に取得します。取得先は ngtcp2 の `reliable-stream-reset` 分岐のコミット (1.26.90) で、`ngtcp2-sys/Cargo.toml` の `[package.metadata.external-dependencies]` で固定しています。ネットワークに接続できない環境ではビルドできません。
+ngtcp2 のソースは `ngtcp2-sys/build.rs` がビルド時に取得します。取得先は ngtcp2 の `reliable-stream-reset` 分岐のコミット (1.27.90) で、`ngtcp2-sys/Cargo.toml` の `[package.metadata.external-dependencies]` で固定しています。ネットワークに接続できない環境ではビルドできません。
 
 ## 環境変数
 

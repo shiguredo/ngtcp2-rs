@@ -117,7 +117,7 @@ pub fn ngtcp2_version() -> &'static str {
 /// ビルドに使われた ngtcp2 のバージョン文字列 (コンパイル時定数)
 ///
 /// `bindings.rs` の `NGTCP2_VERSION` と同じ値。
-pub const NGTCP2_VERSION: &str = "1.26.90";
+pub const NGTCP2_VERSION: &str = "1.27.90";
 
 /// 実際にリンクされた ngtcp2 からバージョン文字列を取得する
 fn version_string() -> &'static str {

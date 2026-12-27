@@ -19,7 +19,7 @@ Rust から利用するための低レベル FFI バインディングを提供�
 ## ngtcp2 のバージョン
 
 `Cargo.toml` の `[package.metadata.external-dependencies]` で、reliable stream reset
-(RESET_STREAM_AT) を実装した分岐 `reliable-stream-reset` のコミット (1.26.90) を固定
+(RESET_STREAM_AT) を実装した分岐 `reliable-stream-reset` のコミット (1.27.90) を固定
 しています。分岐は force-push で書き換わるため、ブランチ名ではなくコミットを指定して
 います。`src/lib.rs` のテストが、同梱の `bindings.rs` と実際にリンクした ngtcp2 の
 バージョンの一致を検証します。
